@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Potterwatch: what lives where</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, plain, technical; the app's own quiet look.
+   IDEA: the phone as a house where each app has its own room with labelled drawers.
+   PICTURE: one drawing of Potterwatch's room: four drawers, iCloud above, the internet beside; every kind of data placed, covers floating with nowhere to live.
+   COLOUR and TYPE: the app's graphite #4B4A45 on off-white #EDEDE8, no accent; Hanken Grotesk, the app's typeface.
+   LAYOUT: finding first, the drawing, then three short sections with tables, then the choice. */
+:root{color-scheme:light dark;--bg:light-dark(#EDEDE8,#22221F);--card:light-dark(#F7F7F3,#2C2C29);--ink:light-dark(#4B4A45,#E4E3DC);--muted:light-dark(#7A7972,#A9A89F);--line:light-dark(#D4D3CC,#45443F);--soft:light-dark(#E2E1DA,#34332F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",-apple-system,Helvetica,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:0 0 14px;text-wrap:balance;font-weight:700}
+h2{font-size:26px;line-height:1.15;margin:0 0 12px;text-wrap:balance;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:19px;color:var(--ink)}
+.muted{color:var(--muted)}
+.fig{position:relative;min-height:380px;margin-top:20px;background:var(--card);border-radius:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:16px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--muted);border-bottom:1.5px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.gap td{background:var(--soft)}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:10px}
+.opt div{background:var(--card);border-radius:12px;padding:16px 18px}
+.opt h3{margin:0 0 6px;font-size:17px}
+.opt p{font-size:15.5px;margin:0 0 6px}
+.pick{outline:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:500}.stack td:empty{display:none}.fig{min-height:560px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<section class="band">
+<h1>Potterwatch keeps almost everything on the phone already. Only the covers have no place to stay.</h1>
+<p class="lead">Your shows, episode lists, progress and downloaded audio all live in the app's own folders on the phone. Covers live only in memory. When iOS closes the app they are gone, and the big ones download again. That is why some covers come in late on the Shows tab.</p>
+<div class="fig" id="fig"><svg id="room" role="img" aria-label="Potterwatch's folders on the phone, iCloud above, the internet beside"></svg></div>
+<p class="muted" style="margin-top:10px">The phone is a house. Every app gets its own locked room, and other apps cannot open it. Inside the room iOS gives the app four drawers, and each drawer has its own rules.</p>
+</section>
+
+<section class="band">
+<h2>How an iPhone app keeps data: four drawers, each with its own rules</h2>
+<p>This is the usual way, and Apple sets the rules. The app picks a drawer by asking one question: if this were lost, could the app simply download it again?</p>
+<table class="stack"><thead><tr><th>Drawer</th><th>Kept until</th><th>In the iPhone backup?</th><th>Meant for</th></tr></thead><tbody id="drawers"></tbody></table>
+<p class="muted">On top of the drawers sit the tools that write into them. A database (Potterwatch uses SQLite through the GRDB library; Apple's own are SwiftData and Core Data) holds records. Plain files hold audio and pictures. UserDefaults holds a few small settings, and the Keychain holds passwords. iCloud is separate. It is not a drawer in the room but a shared shelf that the phone and the Mac both reach.</p>
+</section>
+
+<section class="band">
+<h2>What Potterwatch keeps today, and where</h2>
+<table class="stack"><thead><tr><th>Data</th><th>Where it lives</th><th>Size</th><th>When it comes from the internet</th></tr></thead><tbody id="today"></tbody></table>
+<p class="muted">One thing to know: the database sits in Application Support, so it is part of the iPhone's iCloud backup, if iCloud backup is on. Audio is kept out of the backup on purpose. The size of the database was not measured. It is probably a few megabytes, mostly episode descriptions.</p>
+</section>
+
+<section class="band">
+<h2>The rule for "save on the phone" versus "fetch online"</h2>
+<p>Save it on the phone when all three are true: you need it to see your screens, it is small, and it rarely changes. Fetch it online when it is big and you use it once, or when it changes all the time.</p>
+<table class="stack"><thead><tr><th>Data</th><th>Decision</th><th>Why</th></tr></thead><tbody id="rule"></tbody></table>
+</section>
+
+<section class="band">
+<h2>Where the covers should go: four ways, and the one I'd pick</h2>
+<div class="opt" id="opts"></div>
+<p style="margin-top:16px">With the Caches drawer, the app also does three small things. It shrinks each cover once and saves it as a JPEG of about 600 pixels. It shows a cover straight from memory with no grey square in between. And after each feed check it fetches covers in the background, so the Shows tab is ready before you open it.</p>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const drawers=[
+ ["Documents","forever, until the app deletes it or you delete the app","yes","files that are yours, like a document you made. The Files app can show them."],
+ ["Application Support","forever, until the app deletes it","yes, unless the app marks a file 'not in backup'","the app's own data that you never see as files: its database, its settings"],
+ ["Caches","until the phone runs low on space; then iOS may empty it while the app is closed","no","anything the app can download again: pictures, copies of web pages"],
+ ["tmp","a short while; iOS empties it often","no","scratch work, like a file halfway through downloading"],
+];
+document.getElementById('drawers').innerHTML=drawers.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const today=[
+ ["Your list of shows","the shared iCloud folder (so the agent on the Mac can change it), plus a copy in the database","about 1 KB per show","never: the Mac and the phone write it",false],
+ ["Your progress per episode","the database, plus a small file in the iCloud folder for the Mac","about 200 bytes per started episode","never: the phone writes it",false],
+ ["Episode lists: titles, dates, descriptions, audio addresses","the database in Application Support","a few MB in all (not measured)","at each feed check. The app asks 'changed since last time?', so an unchanged feed costs almost nothing. The lists work offline.",false],
+ ["Audio","a Downloads folder in Application Support, kept out of the backup","50 to 150 MB per episode","only when you tap the download button; otherwise it streams. Deleted 24 hours after you finish.",false],
+ ["Settings (sort order, Wi-Fi only)","the database","tiny","never",false],
+ ["Show and episode covers","memory only","several MB of originals for a list of a dozen shows","every time the app starts again. Small covers come back fast from the iPhone's own 10 MB download cache; covers over about half a megabyte are too big for it and download again.",true],
+];
+document.getElementById('today').innerHTML=today.map(r=>`<tr class="${r[4]?'gap':''}">${r.slice(0,4).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const rule=[
+ ["Show list and progress","save (as now)","you need them to open the app; tiny"],
+ ["Episode lists","save (as now)","needed for every screen; small; checked for changes, not downloaded whole"],
+ ["Covers","save a shrunk copy (new)","needed for every screen; about 50 to 100 KB each once shrunk; rarely change"],
+ ["Audio","fetch online; save only when you tap","50 to 150 MB each; you hear most episodes once"],
+ ["Search results when adding a show","fetch online only","used once, then thrown away"],
+ ["Transcripts (later, for the agent)","fetch when the agent needs one","the agent runs on the Mac; the phone never needs them"],
+];
+document.getElementById('rule').innerHTML=rule.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const opts=[
+ ["1. Caches drawer (my pick)","Save the shrunk cover in Caches. It stays out of the iCloud backup. If the phone ever runs short of space, iOS empties the drawer and the covers just download once more. That is exactly right for something that can be fetched again. About 1.5 MB for a dozen shows; episode pictures capped at 50 MB, oldest dropped first.",true],
+ ["2. Application Support, out of backup","Same files, but iOS never empties this drawer. Covers would survive a full phone, but the app must clean up after itself forever. More work for no gain you would notice.",false],
+ ["3. Make the iPhone's download cache bigger","The least code: one line raises the 10 MB cache to 100 MB. But it keeps the full-size originals (a single cover can be several MB), it obeys each show's server, and half of them send no caching rules. The app also has to shrink every big picture again at each start.",false],
+ ["4. Covers inside the database","Works, but pictures make the database big. The database is in the iPhone backup, which should stay small. Given up for that reason.",false],
+];
+document.getElementById('opts').innerHTML=opts.map(([t,d,p])=>`<div class="${p?'pick':''}"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+
+const s=document.getElementById('room');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,narrow=W<560;
+ const ink=getComputedStyle(document.body).color, mute=getComputedStyle(document.querySelector('.muted')).color;
+ const P=narrow?14:28;
+ const cloudH=70, roomY=cloudH+P+24, roomW=narrow?W-2*P:W*0.66, roomH=H-roomY-P;
+ const netX=P+roomW+24, netW=W-netX-P;
+ const dw=(roomW-48)/(narrow?2:4), dh=narrow?(roomH-70)/2-10:roomH-70;
+ const items=[
+  ["Documents",["(nothing)"]],
+  ["Application Support",["database: shows,","episodes, progress,","settings","Downloads folder:","audio (no backup)"]],
+  ["Caches",["(nothing yet)","covers go here"]],
+  ["tmp",["half-finished","downloads"]],
+ ];
+ let g=`<rect x="${P}" y="${P}" width="${roomW}" height="${cloudH}" rx="35" fill="none" stroke="${ink}" stroke-width="1.5" stroke-dasharray="5 5"/>
+ <text x="${P+24}" y="${P+30}" fill="${ink}" font-weight="700" font-size="15">iCloud, shared with the Mac</text>
+ <text x="${P+24}" y="${P+52}" fill="${mute}" font-size="13">show list · progress files (tiny)</text>
+ <rect x="${P}" y="${roomY}" width="${roomW}" height="${roomH}" rx="16" fill="none" stroke="${ink}" stroke-width="2"/>
+ <text x="${P+20}" y="${roomY+30}" fill="${ink}" font-weight="700" font-size="16">Potterwatch's room on the phone</text>`;
+ items.forEach(([name,lines],i)=>{
+  const col=narrow?i%2:i,row=narrow?Math.floor(i/2):0;
+  const x=P+16+col*(dw+(narrow?16:5.3)),y=roomY+48+row*(dh+12);
+  const w=dw-(narrow?8:0);
+  const isC=name==="Caches";
+  g+=`<rect x="${x}" y="${y}" width="${w}" height="${dh}" rx="10" fill="${isC?'none':'rgba(127,127,120,.10)'}" stroke="${ink}" stroke-width="${isC?2:1}" ${isC?'stroke-dasharray="6 4"':''}/>
+  <rect x="${x+w/2-16}" y="${y+10}" width="32" height="5" rx="2.5" fill="${ink}"/>
+  <text x="${x+12}" y="${y+38}" fill="${ink}" font-weight="600" font-size="${narrow?13:14}">${name}</text>`;
+  lines.forEach((l,j)=>{g+=`<text x="${x+12}" y="${y+60+j*18}" fill="${l.startsWith('covers')?ink:mute}" font-size="${narrow?11.5:12.5}" ${l.startsWith('covers')?'font-weight="700"':''}>${l}</text>`});
+ });
+ if(!narrow){
+  g+=`<rect x="${netX}" y="${roomY}" width="${netW}" height="${roomH}" rx="16" fill="none" stroke="${mute}" stroke-width="1.5"/>
+  <text x="${netX+16}" y="${roomY+30}" fill="${ink}" font-weight="700" font-size="15">The internet</text>
+  <text x="${netX+16}" y="${roomY+54}" fill="${mute}" font-size="12.5">feeds (checked for changes)</text>
+  <text x="${netX+16}" y="${roomY+74}" fill="${mute}" font-size="12.5">audio (streamed or on tap)</text>
+  <text x="${netX+16}" y="${roomY+94}" fill="${mute}" font-size="12.5">covers: 20 KB to 6 MB</text>`;
+  const cx=P+16+2*(dw+5.3)+dw/2, cy=roomY+48+dh*0.72;
+  g+=`<path d="M${netX} ${roomY+90} C ${netX-40} ${roomY+120}, ${cx+60} ${cy-50}, ${cx+14} ${cy-14}" fill="none" stroke="${ink}" stroke-width="1.5" marker-end="url(#ar)"/>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${ink}"/></marker></defs>`;
+ }
+ s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body></html>

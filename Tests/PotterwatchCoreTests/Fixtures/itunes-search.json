@@ -1,0 +1,26 @@
+{
+  "resultCount": 2,
+  "results": [
+    {
+      "wrapperType": "track",
+      "kind": "podcast",
+      "collectionId": 1234567890,
+      "collectionName": "Model Talk",
+      "artistName": "Example Media",
+      "feedUrl": "https://example.com/feed.xml",
+      "artworkUrl600": "https://example.com/cover600.jpg",
+      "primaryGenreName": "Technology",
+      "trackCount": 214,
+      "releaseDate": "2026-12-03T10:00:00Z"
+    },
+    {
+      "wrapperType": "track",
+      "kind": "podcast",
+      "collectionId": 2222222222,
+      "collectionName": "Members Only Show",
+      "artistName": "Nobody",
+      "primaryGenreName": "News",
+      "trackCount": 3
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "id": "3f9a1c0b7e2d",
+  "feedUrl": "https://example.com/feed.xml",
+  "title": "Model Talk",
+  "author": "Example Media",
+  "artworkUrl": "https://example.com/cover.jpg",
+  "directoryId": 1234567890,
+  "addedAt": "2026-12-03T20:15:00Z",
+  "addedBy": "agent",
+  "note": "Asked for a weekly show about small language models."
+}

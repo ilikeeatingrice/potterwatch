@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>硅谷早知道</title>
+    <image>
+      <url>https://example.cn/fallback.jpg</url>
+    </image>
+    <item>
+      <title>芯片战争：谁来建下一座晶圆厂</title>
+      <pubDate>Wed, 25 Nov 2026 08:30:00 GMT</pubDate>
+      <enclosure url="https://example.cn/audio/88.m4a" type="audio/x-m4a" length="61000000"/>
+      <itunes:duration>1:02:03</itunes:duration>
+      <itunes:image href="https://example.cn/ep88.jpg"/>
+    </item>
+    <item>
+      <title>Coming soon</title>
+      <guid>trailer-1</guid>
+      <pubDate>Mon, 2 Nov 2026 08:30:00 +0800</pubDate>
+      <enclosure url="https://example.cn/audio/trailer.mp3" type="audio/mpeg" length="900000"/>
+      <itunes:duration>90</itunes:duration>
+      <itunes:episodeType>trailer</itunes:episodeType>
+    </item>
+    <item>
+      <title>A blog post with no audio</title>
+      <guid>post-1</guid>
+      <pubDate>Sun, 01 Nov 2026 08:30:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>No date and no duration</title>
+      <guid>ep-undated</guid>
+      <enclosure url="https://example.cn/audio/undated.mp3" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>

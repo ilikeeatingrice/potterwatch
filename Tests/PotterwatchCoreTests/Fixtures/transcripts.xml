@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+  <channel>
+    <title>Transcribed Show</title>
+    <item>
+      <title>An episode with transcripts</title>
+      <guid>tr-2</guid>
+      <pubDate>Thu, 03 Dec 2026 10:00:00 +0000</pubDate>
+      <enclosure url="https://example.com/audio/tr-2.mp3" type="audio/mpeg" length="30000000"/>
+      <itunes:duration>1800</itunes:duration>
+      <podcast:transcript url="https://example.com/tr-2.html" type="text/html"/>
+      <podcast:transcript type="text/plain"/>
+      <podcast:transcript url="https://example.com/tr-2.vtt" type="text/vtt" language="en" rel="captions"/>
+    </item>
+    <item>
+      <title>An episode without a transcript</title>
+      <guid>tr-1</guid>
+      <pubDate>Thu, 26 Nov 2026 10:00:00 +0000</pubDate>
+      <enclosure url="https://example.com/audio/tr-1.mp3" type="audio/mpeg" length="30000000"/>
+      <itunes:duration>1800</itunes:duration>
+    </item>
+  </channel>
+</rss>

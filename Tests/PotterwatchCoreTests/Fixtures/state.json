@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "showId": "3f9a1c0b7e2d",
+  "sort": "newestFirst",
+  "unplayedOnly": true,
+  "hidePreviews": true,
+  "lastCheckedAt": "2026-12-03T15:02:00Z",
+  "lastCheckError": null,
+  "episodes": [
+    {
+      "guid": "ep-213",
+      "title": "Small models keep winning",
+      "publishedAt": "2026-11-26T10:00:00Z",
+      "durationSec": 3260,
+      "positionSec": 1872,
+      "lastPlayedAt": "2026-12-03T14:40:00Z",
+      "finishedAt": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "resultCount": 1,
+  "results": [
+    {
+      "wrapperType": "track",
+      "kind": "podcast",
+      "collectionId": 1234567890,
+      "collectionName": "Model Talk",
+      "artistName": "Example Media",
+      "feedUrl": "https://example.com/feed.xml",
+      "artworkUrl600": "https://example.com/cover600.jpg",
+      "primaryGenreName": "Technology",
+      "trackCount": 214,
+      "releaseDate": "2026-12-03T10:00:00Z"
+    }
+  ]
+}

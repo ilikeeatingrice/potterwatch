@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Model Talk</title>
+    <itunes:author>Example Media</itunes:author>
+    <itunes:image href="https://example.com/cover.jpg"/>
+    <itunes:type>episodic</itunes:type>
+    <image>
+      <url>https://example.com/fallback.jpg</url>
+      <title>Model Talk image</title>
+    </image>
+    <item>
+      <title>Agents that write their own tools</title>
+      <guid isPermaLink="false">ep-214</guid>
+      <pubDate>Thu, 03 Dec 2026 10:00:00 +0000</pubDate>
+      <enclosure url="https://example.com/audio/214.mp3" type="audio/mpeg" length="50000000"/>
+      <itunes:duration>3120</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:episode>214</itunes:episode>
+      <itunes:season>3</itunes:season>
+      <description><![CDATA[<p>Tools that <b>build</b> tools.</p>]]></description>
+    </item>
+    <item>
+      <title>Small models keep winning</title>
+      <guid>ep-213</guid>
+      <pubDate>Thu, 26 Nov 2026 10:00:00 +0000</pubDate>
+      <enclosure url="https://example.com/audio/213.mp3" type="audio/mpeg" length="52000000"/>
+      <itunes:duration>54:20</itunes:duration>
+    </item>
+  </channel>
+</rss>

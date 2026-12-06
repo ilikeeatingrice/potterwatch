@@ -1,0 +1,84 @@
+name: Potterwatch
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: ${DEVELOPMENT_TEAM}
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    TARGETED_DEVICE_FAMILY: "1"
+packages:
+  Potterwatch:
+    path: ..
+targets:
+  Potterwatch:
+    type: application
+    platform: iOS
+    sources:
+      - path: Potterwatch
+    dependencies:
+      - package: Potterwatch
+        product: PotterwatchCore
+      - package: Potterwatch
+        product: PotterwatchAppCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.potterwatch.player
+        PRODUCT_NAME: Potterwatch
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: Potterwatch
+        CFBundleShortVersionString: "1.5"
+        CFBundleVersion: "12"
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio, fetch]
+        BGTaskSchedulerPermittedIdentifiers:
+          - app.potterwatch.player.refresh
+        UIAppFonts:
+          - HankenGrotesk-Regular.ttf
+          - HankenGrotesk-Medium.ttf
+          - HankenGrotesk-SemiBold.ttf
+          - HankenGrotesk-Bold.ttf
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Light
+        ITSAppUsesNonExemptEncryption: false
+        NSUbiquitousContainers:
+          iCloud.app.potterwatch.player:
+            NSUbiquitousContainerIsDocumentScopePublic: true
+            NSUbiquitousContainerName: Potterwatch
+            NSUbiquitousContainerSupportedFolderLevels: Any
+    entitlements:
+      path: Generated/Potterwatch.entitlements
+      properties:
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.app.potterwatch.player
+        com.apple.developer.ubiquity-container-identifiers:
+          - iCloud.app.potterwatch.player
+        com.apple.developer.icloud-services:
+          - CloudDocuments
+  PotterwatchUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: PotterwatchUITests
+    dependencies:
+      - target: Potterwatch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.potterwatch.player.uitests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Potterwatch:
+    build:
+      targets:
+        Potterwatch: all
+        PotterwatchUITests: [test]
+    test:
+      targets:
+        - PotterwatchUITests

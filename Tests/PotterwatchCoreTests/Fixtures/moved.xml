@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>The Long Build</title>
+    <itunes:new-feed-url>https://new.example.com/long-build.xml</itunes:new-feed-url>
+    <itunes:type>Serial</itunes:type>
+    <item>
+      <title>Chapter one</title>
+      <guid>lb-1</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 +0000</pubDate>
+      <enclosure url="https://new.example.com/audio/1.mp3" type="audio/mpeg" length="40000000"/>
+      <itunes:duration>2400</itunes:duration>
+    </item>
+  </channel>
+</rss>
