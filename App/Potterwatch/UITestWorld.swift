@@ -44,6 +44,10 @@ enum UITestWorld {
 
     @MainActor
     static func makeModel() -> AppModel {
+        // The README screenshots' demo library (`UITestDemo`), in place of the one test show.
+        if ProcessInfo.processInfo.arguments.contains("-uiTestDemo") {
+            return UITestDemo.makeModel()
+        }
         if ProcessInfo.processInfo.arguments.contains("-uiTestReset") {
             try? FileManager.default.removeItem(at: base)
         }

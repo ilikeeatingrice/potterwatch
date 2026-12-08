@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">How Potterwatch fits together</title>
+  <desc id="desc">On the Mac, Claude Code runs the potterwatch command-line tool. The tool writes show cards to the iCloud Drive folder and reads listening progress from it. The iPhone app reads the show cards and writes progress. The tool searches the Apple Podcasts directory and checks feeds; the app fetches feeds, audio and covers from the internet.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B4A45"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #4B4A45; }
+    .title { font-size: 16.5px; font-weight: 600; }
+    .sub { font-size: 14.5px; font-weight: 600; }
+    .detail { font-size: 14px; }
+    .note { font-size: 13.5px; fill: #686861; }
+    .frame-label { font-size: 13px; font-weight: 600; fill: #686861; letter-spacing: 0.04em; }
+    .label { font-size: 13.5px; fill: #4B4A45; }
+    .box { fill: #FFFFFF; stroke: #4B4A45; stroke-width: 1.5; }
+    .inner { fill: #FFFFFF; stroke: #4B4A45; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #D4D4CC; stroke-width: 1.5; }
+    .line { fill: none; stroke: #4B4A45; stroke-width: 1.5; }
+  </style>
+
+  <!-- background -->
+  <rect x="0" y="0" width="1000" height="560" fill="#EDEDE8"/>
+
+  <!-- Mac frame -->
+  <rect class="frame" x="20" y="20" width="260" height="356" rx="14"/>
+  <text class="frame-label" x="34" y="44">MAC</text>
+
+  <!-- Claude Code -->
+  <rect class="box" x="34" y="56" width="232" height="142" rx="12"/>
+  <text class="title" x="150" y="84" text-anchor="middle">Claude Code</text>
+  <text class="detail" x="150" y="106" text-anchor="middle">with the potterwatch skill</text>
+  <line x1="54" y1="122" x2="246" y2="122" stroke="#D4D4CC" stroke-width="1.5"/>
+  <text class="note" x="150" y="143" text-anchor="middle">Optional weekly run:</text>
+  <text class="note" x="150" y="162" text-anchor="middle">once a week it can add</text>
+  <text class="note" x="150" y="181" text-anchor="middle">up to 5 shows by itself</text>
+
+  <!-- Claude Code -> tool -->
+  <line class="line" x1="150" y1="198" x2="150" y2="238" marker-end="url(#arrow)"/>
+  <text class="label" x="160" y="223">runs the tool</text>
+
+  <!-- potterwatch tool -->
+  <rect class="box" x="34" y="240" width="232" height="120" rx="12"/>
+  <text class="title" x="150" y="276" text-anchor="middle">potterwatch</text>
+  <text class="detail" x="150" y="298" text-anchor="middle">command-line tool</text>
+  <text class="note" x="150" y="322" text-anchor="middle">adds, removes and lists shows</text>
+
+  <!-- iCloud folder -->
+  <rect class="box" x="410" y="190" width="210" height="200" rx="12"/>
+  <text class="title" x="515" y="218" text-anchor="middle">iCloud Drive folder</text>
+  <rect class="inner" x="424" y="236" width="182" height="60" rx="10"/>
+  <text class="sub" x="515" y="260" text-anchor="middle">shows/</text>
+  <text class="detail" x="515" y="281" text-anchor="middle">one small card per show</text>
+  <rect class="inner" x="424" y="310" width="182" height="60" rx="10"/>
+  <text class="sub" x="515" y="334" text-anchor="middle">state/</text>
+  <text class="detail" x="515" y="355" text-anchor="middle">listening progress</text>
+
+  <!-- tool <-> iCloud -->
+  <line class="line" x1="266" y1="266" x2="422" y2="266" marker-end="url(#arrow)"/>
+  <text class="label" x="345" y="257" text-anchor="middle">writes show cards</text>
+  <line class="line" x1="424" y1="340" x2="268" y2="340" marker-end="url(#arrow)"/>
+  <text class="label" x="345" y="359" text-anchor="middle">reads progress</text>
+
+  <!-- iPhone app -->
+  <rect class="box" x="770" y="190" width="210" height="200" rx="12"/>
+  <text class="title" x="875" y="218" text-anchor="middle">Potterwatch on iPhone</text>
+  <rect class="inner" x="784" y="236" width="182" height="60" rx="10"/>
+  <text class="sub" x="875" y="260" text-anchor="middle">Its own database</text>
+  <text class="detail" x="875" y="281" text-anchor="middle">on the phone</text>
+  <rect class="inner" x="784" y="310" width="182" height="60" rx="10"/>
+  <text class="sub" x="875" y="334" text-anchor="middle">Downloaded audio</text>
+  <text class="detail" x="875" y="355" text-anchor="middle">on the phone</text>
+
+  <!-- iCloud <-> app -->
+  <line class="line" x1="606" y1="266" x2="782" y2="266" marker-end="url(#arrow)"/>
+  <text class="label" x="695" y="257" text-anchor="middle">app reads show cards</text>
+  <line class="line" x1="770" y1="340" x2="608" y2="340" marker-end="url(#arrow)"/>
+  <text class="label" x="695" y="359" text-anchor="middle">app writes progress</text>
+
+  <!-- tool -> Apple Podcasts directory -->
+  <line class="line" x1="100" y1="360" x2="100" y2="458" marker-end="url(#arrow)"/>
+  <text class="label" x="90" y="418" text-anchor="end">searches</text>
+
+  <!-- tool -> internet -->
+  <line class="line" x1="244" y1="360" x2="244" y2="458" marker-end="url(#arrow)"/>
+  <text class="label" x="254" y="418">checks feeds</text>
+
+  <!-- app -> internet -->
+  <line class="line" x1="875" y1="390" x2="875" y2="458" marker-end="url(#arrow)"/>
+  <text class="label" x="865" y="430" text-anchor="end">fetches feeds, audio, covers</text>
+
+  <!-- Apple Podcasts directory -->
+  <rect class="box" x="20" y="460" width="180" height="80" rx="12"/>
+  <text class="title" x="110" y="493" text-anchor="middle">Apple Podcasts</text>
+  <text class="detail" x="110" y="515" text-anchor="middle">directory, for search</text>
+
+  <!-- internet -->
+  <rect class="box" x="220" y="460" width="760" height="80" rx="12"/>
+  <text class="title" x="600" y="493" text-anchor="middle">The internet</text>
+  <text class="detail" x="600" y="515" text-anchor="middle">podcast feeds, audio files and cover art</text>
+</svg>

@@ -3,11 +3,26 @@
 A personal podcast app for iPhone, with a Mac command-line tool and a Claude Code skill that
 curate the show list.
 
+<p>
+  <img src="docs/screenshots/home.png" width="148" alt="Home: an episode to continue, two more started ones, and new episodes">
+  <img src="docs/screenshots/shows.png" width="148" alt="Shows: the covers of six shows in a grid">
+  <img src="docs/screenshots/show.png" width="148" alt="One show: its episodes, newest first">
+  <img src="docs/screenshots/player.png" width="148" alt="The player, with the episode that plays next">
+  <img src="docs/screenshots/history.png" width="148" alt="History: the episodes played, by day">
+</p>
+
+The shows in these screenshots are made up, and so are their covers.
+
 The app is built for one listener. It plays podcasts and nothing else: no recommendations, no
 store, no account. The list of shows lives in a small folder in iCloud Drive. An AI agent on the
 Mac keeps that list: it adds and removes shows, and it can suggest new ones.
 
 ## The three parts
+
+The agent changes the show list through the tool, the app and the tool share one iCloud Drive
+folder, and only the app plays audio:
+
+<p><img src="docs/architecture.svg" alt="The parts of Potterwatch and how they talk: on the Mac, Claude Code runs the potterwatch tool; the tool writes show cards to the iCloud Drive folder and reads listening progress from it; the iPhone app reads the cards and writes progress; the tool searches the Apple Podcasts directory and checks feeds; the app fetches feeds, audio and covers from the internet."></p>
 
 - **The iPhone app** (`App/`, SwiftUI, iOS 26). Home shows what to continue and what is new,
   Shows holds the list, One show lists the episodes, and the player has speed, skip and
@@ -111,6 +126,11 @@ The app's UI tests run in the simulator against a built-in test world:
     xcodebuild test -project Potterwatch.xcodeproj -scheme Potterwatch \
       -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath build \
       CODE_SIGNING_ALLOWED=NO
+
+The screenshots at the top come from `DemoScreenshotsTests`, which walks through the screens
+with a demo library of invented shows (launch arguments `-uiTestWorld -uiTestDemo`). It runs
+only when asked: add `TEST_RUNNER_PW_DEMO=1` before the command above and
+`-only-testing:PotterwatchUITests/DemoScreenshotsTests` after it.
 
 ## Name
 
